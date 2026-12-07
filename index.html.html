@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Rounak Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Manrope:wght@400;600;700&display=swap">
+<style>
+/* layout: editing-timeline motif. Hero = big name over a clip timeline with a moving playhead; rest = calm, wide-spaced sections. One accent only. */
+:root{color-scheme:dark;--bg:#090b0f;--panel:#10141a;--line:#212934;--fg:#eef1f5;--mute:#8d98a7;--accent:#2cd9e8;
+--head:'Bricolage Grotesque','Segoe UI',system-ui,-apple-system,sans-serif;--body:'Manrope',system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.7 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding-block:22px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;letter-spacing:-.01em;margin-bottom:28px}
+h3{font-size:1.15rem;font-weight:500}
+p{max-width:62ch;margin:0}
+.eyebrow{display:block;color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+section{padding-top:96px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+
+nav{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
+nav b{font-family:var(--head);font-weight:800;letter-spacing:.18em}
+nav div{display:flex;flex-wrap:wrap;gap:6px 26px}
+nav a{color:var(--mute);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--fg)}
+
+.hero{padding-top:84px}
+h1{font-size:clamp(3.6rem,15vw,10rem);font-weight:800;letter-spacing:-.03em;line-height:.9}
+.role{font-family:var(--head);font-size:clamp(1.2rem,3vw,1.7rem);color:var(--mute);margin:18px 0 26px}
+.role em{font-style:normal;color:var(--fg)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;padding:13px 24px;border:1px solid var(--line);color:var(--fg);background:none;text-decoration:none;font:700 .95rem var(--body);cursor:pointer;border-radius:999px;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--accent)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#04181b}
+.btn.solid:hover{background:#6fe8f2}
+
+.tl{margin-top:64px;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px 18px 18px;position:relative;overflow:hidden}
+.tl-top{display:flex;justify-content:space-between;color:var(--mute);font:600 .75rem var(--body);letter-spacing:.14em;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.tr{display:flex;align-items:center;gap:10px;height:30px;margin-top:6px}
+.tr>b{flex:0 0 26px;color:var(--mute);font-size:.7rem;font-weight:700}
+.lane{position:relative;flex:1;height:100%;min-width:0}
+.clip{position:absolute;top:0;bottom:0;border-radius:6px;background:#1a222d;border:1px solid var(--line)}
+.clip.hot{background:var(--accent);border-color:var(--accent)}
+.clip.dim{background:#13303a;border-color:#1b4856}
+.play{position:absolute;top:0;bottom:0;left:calc(44px + 18px);width:2px;background:var(--accent);box-shadow:0 0 14px var(--accent);animation:scrub 9s ease-in-out infinite alternate}
+.play::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top-color:var(--accent);border-bottom:0}
+@keyframes scrub{from{left:62px}to{left:calc(100% - 28px)}}
+
+.intro{max-width:62ch;font-size:1.1rem;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0;text-decoration:none;transition:border-color .2s,transform .2s}
+.card p{color:var(--mute);margin-top:8px;font-size:.95rem}
+a.card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.go{display:inline-block;margin-top:16px;color:var(--accent);font-weight:700;font-size:.88rem}
+.card.plain{cursor:default}
+
+.job{display:grid;grid-template-columns:200px 1fr;gap:6px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job>*{min-width:0}
+.job small{color:var(--accent);font-weight:700;letter-spacing:.06em}
+.job p{color:var(--mute);margin-top:6px}
+.chips{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:7px 16px;color:var(--mute);font-size:.92rem}
+
+.contact{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:clamp(24px,5vw,52px)}
+.mail{font-family:var(--head);font-size:clamp(1.2rem,4.5vw,2.2rem);font-weight:500;margin-top:18px;overflow-wrap:anywhere;user-select:all}
+footer{margin-top:64px;color:var(--mute);font-size:.88rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:640px){.job{grid-template-columns:1fr}section{padding-top:72px}.hero{padding-top:56px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play{animation:none;left:40%}.card{transition:none}}
+</style>
+
+<div class="wrap">
+<nav><b>ROUNAK</b><div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero">
+<h1 id="name"></h1>
+<div class="role" id="role"></div>
+<p class="intro" id="intro"></p>
+<div class="btns" id="heroLinks"></div>
+
+<div class="tl" aria-hidden="true">
+<div class="tl-top"><span>TIMELINE</span><span>00:00:24:00</span></div>
+<div class="tr"><b>V2</b><div class="lane"><i class="clip dim" style="left:6%;width:16%"></i><i class="clip hot" style="left:34%;width:22%"></i><i class="clip dim" style="left:68%;width:20%"></i></div></div>
+<div class="tr"><b>V1</b><div class="lane"><i class="clip" style="left:0;width:30%"></i><i class="clip" style="left:31%;width:26%"></i><i class="clip hot" style="left:58%;width:14%"></i><i class="clip" style="left:73%;width:27%"></i></div></div>
+<div class="tr"><b>A1</b><div class="lane"><i class="clip dim" style="left:0;width:48%"></i><i class="clip dim" style="left:49%;width:51%"></i></div></div>
+<div class="play"></div>
+</div>
+</header>
+
+<section id="work"><span class="eyebrow">Work</span><h2>What I make</h2><div class="grid" id="workGrid"></div></section>
+<section id="experience"><span class="eyebrow">Experience</span><h2>Where I have worked</h2><div id="jobs"></div></section>
+<section id="skills"><span class="eyebrow">Skills</span><h2>Skills and tools</h2><ul class="chips" id="skillChips"></ul><div class="grid" id="toolGrid"></div></section>
+<section id="education"><span class="eyebrow">Education</span><h2>Education</h2><div class="grid" id="eduGrid"></div></section>
+<section id="contact"><span class="eyebrow">Contact</span>
+<div class="contact"><h2 style="margin-bottom:0">Have a video project or an opening?</h2>
+<div class="mail" id="mail"></div>
+<div class="btns"><button class="btn solid" id="copy" type="button">Copy email</button><span id="contactLinks" style="display:contents"></span></div></div></section>
+<footer><span id="foot"></span><span>Video editor and motion designer</span></footer>
+</div>
+
+<script>
+/* ========= APNA CONTENT YAHAN BADLO =========
+   Sirf quotes ("...") ke andar ka text badalna. Naya item jodna ho to line copy karke naya likh do.
+   Kisi video ka link dena ho to us item ke "link" me paste karo. */
+const SITE = {
+  name: "ROUNAK",
+  role: ["Video Editor", "Motion Designer"],
+  intro: "I am a motion graphics designer with strong skills in animation and video editing. I create engaging visual content with industry-standard tools, and I am looking to bring creative ideas to a professional team.",
+  email: "rounakprajapati27@gmail.com",
+  location: "Delhi",
+  links: {
+    youtube:  "https://youtube.com/@rounakprajapati4852",
+    behance:  "https://www.behance.net/rounakprajapati",
+    linkedin: ""            // yahan LinkedIn profile ka link daalo, button apne aap dikhega
+  },
+  work: [
+    { title: "SaaS animation videos", desc: "Motion graphics that explain software products.", link: "https://youtube.com/@rounakprajapati4852" },
+    { title: "Advertisement videos",  desc: "Promotional edits with animation and effects.",   link: "https://youtube.com/@rounakprajapati4852" },
+    { title: "Astrology videos",      desc: "Creation and editing of astrology content.",      link: "https://youtube.com/@rounakprajapati4852" },
+    { title: "AI content",            desc: "AI-powered video and motion graphics.",           link: "https://youtube.com/@rounakprajapati4852" }
+  ],
+  experience: [
+    { when: "July – Present",    title: "Times Internet Limited", desc: "Astrology video creation and editing, AI content creation, advertisement videos, SaaS animation videos and social media handling." },
+    { when: "March – June 2026", title: "Video Editor Intern, 4 Bell Technology", desc: "" }
+  ],
+  skills: ["Video editing","Special effects","Motion graphics","Social media content design","Social media analysis","Photography","Photo editing"],
+  tools: [
+    { title: "Software", text: "Adobe After Effects, Premiere Pro, Illustrator, Photoshop" },
+    { title: "AI tools", text: "Omni, Kling, Sora, GPT, DeepSeek, LTX, Higgsfield, Seedance, Vidmuse, DesignArena, Arena, Canva" }
+  ],
+  education: [
+    { title: "Animation", text: "Arena Animation" },
+    { title: "Bachelor of Arts", text: "Delhi University" },
+    { title: "Class 10th and 12th", text: "CBSE Board" }
+  ]
+};
+/* ========= NEECHE KUCH BADALNE KI ZARURAT NAHI ========= */
+function el(tag, cls, text, attrs){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;for(const k in (attrs||{}))e.setAttribute(k,attrs[k]);return e}
+function ext(url,label,cls){return el('a',cls,label,{href:url,target:'_blank',rel:'noopener'})}
+const $=id=>document.getElementById(id);
+document.title=SITE.name.charAt(0)+SITE.name.slice(1).toLowerCase()+' Portfolio';
+$('name').textContent=SITE.name;
+const r=$('role');r.append(SITE.role[0]+' & ');const em=el('em','',SITE.role[1]);r.append(em);
+$('intro').textContent=SITE.intro;
+const L=SITE.links, hl=$('heroLinks'), cl=$('contactLinks');
+[['youtube','YouTube',true],['linkedin','LinkedIn',false],['behance','Behance',false]].forEach(([k,label,solid])=>{
+  if(!L[k])return;
+  hl.append(ext(L[k],solid?'Watch on '+label:label,'btn'+(solid?' solid':'')));
+  cl.append(ext(L[k],label,'btn'));
+});
+SITE.work.forEach(w=>{
+  const a=w.link?ext(w.link,'','card'):el('div','card plain');
+  a.append(el('h3','',w.title),el('p','',w.desc));
+  if(w.link)a.append(el('span','go','Watch →'));
+  $('workGrid').append(a);
+});
+SITE.experience.forEach(j=>{
+  const row=el('div','job'),right=el('div');
+  row.append(el('small','',j.when));
+  right.append(el('h3','',j.title));
+  if(j.desc)right.append(el('p','',j.desc));
+  row.append(right);$('jobs').append(row);
+});
+SITE.skills.forEach(s=>$('skillChips').append(el('li','',s)));
+SITE.tools.forEach(t=>{const c=el('div','card plain');c.append(el('h3','',t.title),el('p','',t.text));$('toolGrid').append(c)});
+SITE.education.forEach(t=>{const c=el('div','card plain');c.append(el('h3','',t.title),el('p','',t.text));$('eduGrid').append(c)});
+$('mail').textContent=SITE.email;
+$('foot').textContent=SITE.name.charAt(0)+SITE.name.slice(1).toLowerCase()+' · '+SITE.location;
+const cb=$('copy');
+cb.onclick=()=>{const fail=()=>{getSelection().selectAllChildren($('mail'));cb.textContent='Selected, now copy'};
+  try{navigator.clipboard.writeText(SITE.email).then(()=>cb.textContent='Copied',fail)}catch(e){fail()}};
+</script>
+
+</body></html>
