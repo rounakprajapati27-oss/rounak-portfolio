@@ -67,12 +67,28 @@ a.card:hover{border-color:var(--accent);transform:translateY(-3px)}
 .contact{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:clamp(24px,5vw,52px)}
 .mail{font-family:var(--head);font-size:clamp(1.2rem,4.5vw,2.2rem);font-weight:500;margin-top:18px;overflow-wrap:anywhere;user-select:all}
 footer{margin-top:64px;color:var(--mute);font-size:.88rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.vitem{min-width:0}
+.vid{width:100%;border:1px solid var(--line);background:#000;border-radius:14px;overflow:hidden}
+.vid iframe,.vid video{display:block;width:100%;height:100%;border:0;background:#000}
+.vitem h3{margin-top:14px}
+.vitem p{color:var(--mute);margin-top:6px;font-size:.95rem}
+
+/* custom cursor: chhota dot + peeche chalne wala ring (sirf mouse wale device par) */
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:99999;opacity:0;border-radius:50%;will-change:transform}
+.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--accent);box-shadow:0 0 12px 2px var(--accent);transition:opacity .2s,width .2s,height .2s,margin .2s}
+.cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--accent);transition:opacity .2s,width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+.cur-dot.hot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px}
+.cur-ring.hot{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(44,217,232,.14)}
+.cur-ring.down{width:22px;height:22px;margin:-11px 0 0 -11px;background:rgba(44,217,232,.3)}
+.has-cursor,.has-cursor a,.has-cursor button,.has-cursor .card{cursor:none}
+.has-cursor .vid,.has-cursor .vid *{cursor:auto}
 @media(max-width:640px){.job{grid-template-columns:1fr}section{padding-top:72px}.hero{padding-top:56px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play{animation:none;left:40%}.card{transition:none}}
 </style>
 
 <div class="wrap">
-<nav><b>ROUNAK</b><div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+<nav><b>ROUNAK</b><div><a href="#work">Work</a><a href="#videos">Videos</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
 
 <header class="hero">
 <h1 id="name"></h1>
@@ -84,6 +100,7 @@ footer{margin-top:64px;color:var(--mute);font-size:.88rem;display:flex;flex-wrap
 </header>
 
 <section id="work"><span class="eyebrow">Work</span><h2>What I make</h2><div class="grid" id="workGrid"></div></section>
+<section id="videos"><span class="eyebrow">Videos</span><h2 id="videosTitle">SaaS Videos</h2><div class="vgrid" id="videoGrid"></div></section>
 <section id="experience"><span class="eyebrow">Experience</span><h2>Where I have worked</h2><div id="jobs"></div></section>
 <section id="skills"><span class="eyebrow">Skills</span><h2>Skills and tools</h2><ul class="chips" id="skillChips"></ul><div class="grid" id="toolGrid"></div></section>
 <section id="education"><span class="eyebrow">Education</span><h2>Education</h2><div class="grid" id="eduGrid"></div></section>
@@ -110,10 +127,19 @@ const SITE = {
     linkedin: "https://www.linkedin.com/in/rounak-prajapati-2b84a83b9/",
   },
   work: [
-    { title: "SaaS animation videos", desc: "Motion graphics that explain software products.", link: "https://drive.google.com/file/d/1iBM04peMWDTSJbsXNbhCLb4yGbfhc5AZ/view?usp=drive_link" },
+    { title: "SaaS animation videos", desc: "Motion graphics that explain software products.", link: "" },
     { title: "Advertisement videos",  desc: "Promotional edits with animation and effects.",   link: "https://youtube.com/@rounakprajapati4852" },
     { title: "Astrology videos",      desc: "Creation and editing of astrology content.",      link: "https://youtube.com/@rounakprajapati4852" },
     { title: "AI content",            desc: "AI-powered video and motion graphics.",           link: "https://drive.google.com/drive/folders/1E-KIOA62priQVUgkRjR6wg2uVN7jckM-?usp=drive_link" }
+  ],
+  /* ===== VIDEOS: yahan se page par video seedha play hoti hai =====
+     Drive wali video: "drive" me file ki ID daalo (link me /d/ aur /view ke beech wala hissa).
+     Apni mp4 file: GitHub repo me upload karo aur "file" me uska naam likho, jaise "saas-video.mp4".
+     Vertical (reel) video ho to ratio: "9 / 16" likho. */
+  videosTitle: "SaaS Videos",
+  videos: [
+    { title: "SaaS animation video", desc: "", drive: "1iBM04peMWDTSJbsXNbhCLb4yGbfhc5AZ" }
+    // Naya video jodne ke liye upar wali line copy karke yahan paste karo (pehli line ke baad comma lagana)
   ],
   experience: [
     { when: "July – Present",    title: "Times Internet Limited", desc: "Astrology video creation and editing, promotion videos, AI content creation, advertisement videos, SaaS animation videos and social media handling." },
@@ -152,6 +178,18 @@ SITE.work.forEach(w=>{
   if(w.link)a.append(el('span','go','Watch →'));
   $('workGrid').append(a);
 });
+$('videosTitle').textContent=SITE.videosTitle||'Videos';
+if(!(SITE.videos||[]).length)$('videos').hidden=true;
+(SITE.videos||[]).forEach(v=>{
+  const box=el('div','vid'), item=el('div','vitem');
+  box.style.aspectRatio=v.ratio||'16 / 9';
+  box.append(v.drive
+    ? el('iframe','',null,{src:'https://drive.google.com/file/d/'+v.drive+'/preview',allow:'autoplay; fullscreen',allowfullscreen:'',loading:'lazy',title:v.title||'Video'})
+    : el('video','',null,{src:v.file,controls:'',playsinline:'',preload:'metadata'}));
+  item.append(box,el('h3','',v.title));
+  if(v.desc)item.append(el('p','',v.desc));
+  $('videoGrid').append(item);
+});
 SITE.experience.forEach(j=>{
   const row=el('div','job'),right=el('div');
   row.append(el('small','',j.when));
@@ -167,6 +205,35 @@ $('foot').textContent=SITE.name.charAt(0)+SITE.name.slice(1).toLowerCase()+' · 
 const cb=$('copy');
 cb.onclick=()=>{const fail=()=>{getSelection().selectAllChildren($('mail'));cb.textContent='Selected, now copy'};
   try{navigator.clipboard.writeText(SITE.email).then(()=>cb.textContent='Copied',fail)}catch(e){fail()}};
+
+/* ===== CUSTOM CURSOR ===== */
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const dot=el('div','cur-dot'), ring=el('div','cur-ring');
+  document.body.append(ring,dot);
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,on=false;
+  const show=v=>{dot.style.opacity=ring.style.opacity=v?1:0};
+  addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
+    x=e.clientX;y=e.clientY;
+    if(!on){on=true;rx=x;ry=y;document.body.classList.add('has-cursor')}
+    show(!e.target.closest('.vid'));
+    dot.style.transform='translate3d('+x+'px,'+y+'px,0)';
+    const hot=!!e.target.closest('a,button,.card,[role=button]');
+    dot.classList.toggle('hot',hot);ring.classList.toggle('hot',hot);
+  },{passive:true});
+  document.addEventListener('mouseover',e=>{if(e.target.closest&&e.target.closest('.vid'))show(false)});
+  document.documentElement.addEventListener('mouseleave',()=>show(false));
+  document.documentElement.addEventListener('mouseenter',()=>on&&show(true));
+  addEventListener('pointerdown',()=>ring.classList.add('down'));
+  addEventListener('pointerup',()=>ring.classList.remove('down'));
+  (function loop(){
+    rx+=(x-rx)*(still?1:.18);ry+=(y-ry)*(still?1:.18);
+    ring.style.transform='translate3d('+rx+'px,'+ry+'px,0)';
+    requestAnimationFrame(loop);
+  })();
+})();
 </script>
 
 </body></html>
