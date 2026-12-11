@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>html{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>html{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}::highlight(wordhover){background-color:#2cd9e8;color:#04181b}
+</style>
 <title>Rounak Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Manrope:wght@400;600;700&display=swap">
@@ -67,11 +68,15 @@ a.card:hover{border-color:var(--accent);transform:translateY(-3px)}
 .contact{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:clamp(24px,5vw,52px)}
 .mail{font-family:var(--head);font-size:clamp(1.2rem,4.5vw,2.2rem);font-weight:500;margin-top:18px;overflow-wrap:anywhere;user-select:all}
 footer{margin-top:64px;color:var(--mute);font-size:.88rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.vgrid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:560px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vsec+.vsec{padding-top:64px}
+.vempty{border:1px dashed var(--line);border-radius:14px;padding:28px;color:var(--mute)}
 .vitem{min-width:0}
-.vid{width:100%;border:1px solid var(--line);background:#000;border-radius:14px;overflow:hidden}
+.vid{width:100%;border:1px solid var(--line);background:#000;border-radius:12px;overflow:hidden}
 .vid iframe,.vid video{display:block;width:100%;height:100%;border:0;background:#000}
-.vitem h3{margin-top:14px}
+.vitem h3{margin-top:12px;font-size:1rem;font-weight:600}
 .vitem p{color:var(--mute);margin-top:6px;font-size:.95rem}
 
 /* custom cursor: chhota dot + peeche chalne wala ring (sirf mouse wale device par) */
@@ -83,6 +88,15 @@ footer{margin-top:64px;color:var(--mute);font-size:.88rem;display:flex;flex-wrap
 .cur-ring.down{width:22px;height:22px;margin:-11px 0 0 -11px;background:rgba(44,217,232,.3)}
 .has-cursor,.has-cursor a,.has-cursor button,.has-cursor .card{cursor:none}
 .has-cursor .vid,.has-cursor .vid *{cursor:auto}
+.cur-dot.txt{width:0;height:0;margin:0;box-shadow:none}
+.cur-ring.txt{width:3px;height:30px;margin:-15px 0 0 -1.5px;border-radius:3px;border-color:transparent;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.txt-hot{color:var(--accent)!important}
+#eduGrid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+@media(min-width:900px){#eduGrid{grid-template-columns:repeat(4,1fr)}}
+.edu{padding:32px 26px;min-height:200px}
+.edu h3{font-size:1.4rem;font-weight:800;line-height:1.2}
+.edu .school{color:var(--fg);font-weight:600;font-size:1.02rem;margin-top:14px}
+.edu .years{color:var(--mute);font-weight:400;margin-top:4px}
 @media(max-width:640px){.job{grid-template-columns:1fr}section{padding-top:72px}.hero{padding-top:56px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play{animation:none;left:40%}.card{transition:none}}
 </style>
@@ -100,7 +114,7 @@ footer{margin-top:64px;color:var(--mute);font-size:.88rem;display:flex;flex-wrap
 </header>
 
 <section id="work"><span class="eyebrow">Work</span><h2>What I make</h2><div class="grid" id="workGrid"></div></section>
-<section id="videos"><span class="eyebrow">Videos</span><h2 id="videosTitle">SaaS Videos</h2><div class="vgrid" id="videoGrid"></div></section>
+<div id="videoSections"></div>
 <section id="experience"><span class="eyebrow">Experience</span><h2>Where I have worked</h2><div id="jobs"></div></section>
 <section id="skills"><span class="eyebrow">Skills</span><h2>Skills and tools</h2><ul class="chips" id="skillChips"></ul><div class="grid" id="toolGrid"></div></section>
 <section id="education"><span class="eyebrow">Education</span><h2>Education</h2><div class="grid" id="eduGrid"></div></section>
@@ -132,14 +146,33 @@ const SITE = {
     { title: "Astrology videos",      desc: "Creation and editing of astrology content.",      link: "https://youtube.com/@rounakprajapati4852" },
     { title: "AI content",            desc: "AI-powered video and motion graphics.",           link: "https://drive.google.com/drive/folders/1E-KIOA62priQVUgkRjR6wg2uVN7jckM-?usp=drive_link" }
   ],
-  /* ===== VIDEOS: yahan se page par video seedha play hoti hai =====
-     Drive wali video: "drive" me file ki ID daalo (link me /d/ aur /view ke beech wala hissa).
-     Apni mp4 file: GitHub repo me upload karo aur "file" me uska naam likho, jaise "saas-video.mp4".
-     Vertical (reel) video ho to ratio: "9 / 16" likho. */
-  videosTitle: "SaaS Videos",
-  videos: [
-    { title: "SaaS animation video", desc: "", drive: "1iBM04peMWDTSJbsXNbhCLb4yGbfhc5AZ" }
-    // Naya video jodne ke liye upar wali line copy karke yahan paste karo (pehli line ke baad comma lagana)
+  /* ===== VIDEOS: har section ke neeche video seedha page par play hoti hai, 3 video ek line me =====
+     Drive video: "drive" me file ki ID daalo (link me /d/ aur /view ke beech wala hissa).
+     YouTube video: "youtube" me video ID daalo (link me v= ke baad wala hissa).
+     Apni mp4: GitHub repo me upload karo aur "file" me naam likho, jaise "saas1.mp4".
+     Vertical (reel) video ho to us line me ratio: "9 / 16" jodo.
+     Neeche // wali lines band hain: // hatao aur FILE_ID_YAHAN ki jagah ID paste karo. */
+  videoSections: [
+    { title: "SaaS Videos", videos: [
+      { title: "SaaS animation video", drive: "1iBM04peMWDTSJbsXNbhCLb4yGbfhc5AZ" },
+      // { title: "SaaS video 2", drive: "FILE_ID_YAHAN" },
+      // { title: "SaaS video 3", drive: "FILE_ID_YAHAN" }
+    ]},
+    { title: "Advertisement Videos", videos: [
+      // { title: "Advertisement video 1", drive: "FILE_ID_YAHAN" },
+      // { title: "Advertisement video 2", drive: "FILE_ID_YAHAN" },
+      // { title: "Advertisement video 3", drive: "FILE_ID_YAHAN" }
+    ]},
+    { title: "Astrology Videos", videos: [
+      // { title: "Astrology video 1", drive: "FILE_ID_YAHAN" },
+      // { title: "Astrology video 2", drive: "FILE_ID_YAHAN" },
+      // { title: "Astrology video 3", drive: "FILE_ID_YAHAN" }
+    ]},
+    { title: "AI Content", videos: [
+      // { title: "AI video 1", drive: "FILE_ID_YAHAN" },
+      // { title: "AI video 2", drive: "FILE_ID_YAHAN" },
+      // { title: "AI video 3", drive: "FILE_ID_YAHAN" }
+    ]}
   ],
   experience: [
     { when: "July – Present",    title: "Times Internet Limited", desc: "Astrology video creation and editing, promotion videos, AI content creation, advertisement videos, SaaS animation videos and social media handling." },
@@ -150,12 +183,12 @@ const SITE = {
     { title: "Software", text: "Adobe After Effects, Adobe Premiere Pro, Adobe Illustrator, Adobe Photoshop" },
     { title: "AI tools", text: "Google Omni, Kling, Sora, GPT, DeepSeek, LTX, Higgsfield, Seedance, Vidmuse, DesignArena, Arena, Canva, elevenlabs, midjourney, minimax, deepseek," }
   ],
+  /* Education: har box me title (bold), school (semibold), years (regular). Years yahan badal sakte ho. */
   education: [
-    { title: "Animation & VFX", text: "Arena Animation" , 
-     text: "2024-2026"
-    },
-    { title: "Bachelor of Arts", text: "Delhi University" },
-    { title: "Class 10th and 12th", text: "CBSE Board" }
+    { title: "Animation & VFX",  school: "Arena Animation",  years: "2024-2026" },
+    { title: "Bachelor of Arts", school: "Delhi University", years: "2023-2025" },
+    { title: "Class 12th",       school: "CBSE Board",       years: "2021-2022" },
+    { title: "Class 10th",       school: "CBSE Board",       years: "2019-2020" }
   ]
 };
 /* ========= NEECHE KUCH BADALNE KI ZARURAT NAHI ========= */
@@ -178,17 +211,30 @@ SITE.work.forEach(w=>{
   if(w.link)a.append(el('span','go','Watch →'));
   $('workGrid').append(a);
 });
-$('videosTitle').textContent=SITE.videosTitle||'Videos';
-if(!(SITE.videos||[]).length)$('videos').hidden=true;
-(SITE.videos||[]).forEach(v=>{
-  const box=el('div','vid'), item=el('div','vitem');
-  box.style.aspectRatio=v.ratio||'16 / 9';
-  box.append(v.drive
-    ? el('iframe','',null,{src:'https://drive.google.com/file/d/'+v.drive+'/preview',allow:'autoplay; fullscreen',allowfullscreen:'',loading:'lazy',title:v.title||'Video'})
-    : el('video','',null,{src:v.file,controls:'',playsinline:'',preload:'metadata'}));
-  item.append(box,el('h3','',v.title));
-  if(v.desc)item.append(el('p','',v.desc));
-  $('videoGrid').append(item);
+function media(v){
+  if(v.drive)return el('iframe','',null,{src:'https://drive.google.com/file/d/'+v.drive+'/preview',allow:'autoplay; fullscreen',allowfullscreen:'',loading:'lazy',title:v.title||'Video'});
+  if(v.youtube)return el('iframe','',null,{src:'https://www.youtube.com/embed/'+v.youtube,allow:'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen',allowfullscreen:'',loading:'lazy',title:v.title||'Video'});
+  return el('video','',null,{src:v.file,controls:'',playsinline:'',preload:'metadata'});
+}
+(SITE.videoSections||[]).forEach((sec,i)=>{
+  const s=el('section','vsec');
+  if(i===0){s.id='videos';s.append(el('span','eyebrow','Videos'))}
+  s.append(el('h2','',sec.title));
+  const list=sec.videos||[];
+  if(!list.length){s.append(el('div','vempty','Videos coming soon.'))}
+  else{
+    const grid=el('div','vgrid');
+    list.forEach(v=>{
+      const box=el('div','vid'), item=el('div','vitem');
+      box.style.aspectRatio=v.ratio||'16 / 9';
+      box.append(media(v));
+      item.append(box,el('h3','',v.title));
+      if(v.desc)item.append(el('p','',v.desc));
+      grid.append(item);
+    });
+    s.append(grid);
+  }
+  $('videoSections').append(s);
 });
 SITE.experience.forEach(j=>{
   const row=el('div','job'),right=el('div');
@@ -199,37 +245,65 @@ SITE.experience.forEach(j=>{
 });
 SITE.skills.forEach(s=>$('skillChips').append(el('li','',s)));
 SITE.tools.forEach(t=>{const c=el('div','card plain');c.append(el('h3','',t.title),el('p','',t.text));$('toolGrid').append(c)});
-SITE.education.forEach(t=>{const c=el('div','card plain');c.append(el('h3','',t.title),el('p','',t.text));$('eduGrid').append(c)});
+SITE.education.forEach(t=>{const c=el('div','card plain edu');c.append(el('h3','',t.title),el('p','school',t.school),el('p','years',t.years));$('eduGrid').append(c)});
 $('mail').textContent=SITE.email;
 $('foot').textContent=SITE.name.charAt(0)+SITE.name.slice(1).toLowerCase()+' · '+SITE.location;
 const cb=$('copy');
 cb.onclick=()=>{const fail=()=>{getSelection().selectAllChildren($('mail'));cb.textContent='Selected, now copy'};
   try{navigator.clipboard.writeText(SITE.email).then(()=>cb.textContent='Copied',fail)}catch(e){fail()}};
 
-/* ===== CUSTOM CURSOR ===== */
+/* ===== CUSTOM CURSOR: dot + ring; text ke upar caret ban jata hai aur jis word par ho wo highlight hota hai ===== */
 (function(){
   if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   const dot=el('div','cur-dot'), ring=el('div','cur-ring');
   document.body.append(ring,dot);
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,on=false;
+  const canHL=!!(window.CSS&&CSS.highlights&&window.Highlight);
+  let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,on=false,moved=false,txt=false,hot=false,lastEl=null,target=null;
   const show=v=>{dot.style.opacity=ring.style.opacity=v?1:0};
+  const mode=()=>{const t=txt&&!hot;dot.classList.toggle('txt',t);ring.classList.toggle('txt',t);dot.classList.toggle('hot',hot);ring.classList.toggle('hot',hot)};
+  const SKIP='.vid,.cur-dot,.cur-ring';
+  function wordAt(px,py){
+    let node,off;
+    if(document.caretPositionFromPoint){const c=document.caretPositionFromPoint(px,py);if(c){node=c.offsetNode;off=c.offset}}
+    else if(document.caretRangeFromPoint){const c=document.caretRangeFromPoint(px,py);if(c){node=c.startContainer;off=c.startOffset}}
+    if(!node||node.nodeType!==3)return null;
+    const t=node.data;let a=off,b=off;
+    while(a>0&&/\S/.test(t[a-1]))a--;
+    while(b<t.length&&/\S/.test(t[b]))b++;
+    if(a===b)return null;
+    const r=document.createRange();r.setStart(node,a);r.setEnd(node,b);
+    const ok=[...r.getClientRects()].some(q=>px>=q.left-1&&px<=q.right+1&&py>=q.top-1&&py<=q.bottom+1);
+    return ok?r:null;
+  }
+  function highlight(){
+    let on_=false;
+    if(target&&!target.closest(SKIP)){
+      if(canHL){const r=wordAt(x,y);if(r){CSS.highlights.set('wordhover',new Highlight(r));on_=true}}
+      else{const t=target.closest('h1,h2,h3,p,li,small,.mail,.go,a');if(t){if(lastEl!==t){lastEl&&lastEl.classList.remove('txt-hot');t.classList.add('txt-hot');lastEl=t}on_=true}}
+    }
+    if(!on_){if(canHL)CSS.highlights.delete('wordhover');else if(lastEl){lastEl.classList.remove('txt-hot');lastEl=null}}
+    if(txt!==on_){txt=on_;mode()}
+  }
   addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse')return;
-    x=e.clientX;y=e.clientY;
+    x=e.clientX;y=e.clientY;target=e.target;moved=true;
     if(!on){on=true;rx=x;ry=y;document.body.classList.add('has-cursor')}
     show(!e.target.closest('.vid'));
     dot.style.transform='translate3d('+x+'px,'+y+'px,0)';
-    const hot=!!e.target.closest('a,button,.card,[role=button]');
-    dot.classList.toggle('hot',hot);ring.classList.toggle('hot',hot);
+    const h=!!e.target.closest('a,button,.card,[role=button]');
+    if(h!==hot){hot=h;mode()}
   },{passive:true});
   document.addEventListener('mouseover',e=>{if(e.target.closest&&e.target.closest('.vid'))show(false)});
-  document.documentElement.addEventListener('mouseleave',()=>show(false));
+  document.documentElement.addEventListener('mouseleave',()=>{show(false);target=null;moved=true});
   document.documentElement.addEventListener('mouseenter',()=>on&&show(true));
   addEventListener('pointerdown',()=>ring.classList.add('down'));
   addEventListener('pointerup',()=>ring.classList.remove('down'));
+  addEventListener('scroll',()=>{moved=true},{passive:true});
   (function loop(){
-    rx+=(x-rx)*(still?1:.18);ry+=(y-ry)*(still?1:.18);
+    if(moved){moved=false;highlight()}
+    const k=still?1:(txt&&!hot?.4:.18);
+    rx+=(x-rx)*k;ry+=(y-ry)*k;
     ring.style.transform='translate3d('+rx+'px,'+ry+'px,0)';
     requestAnimationFrame(loop);
   })();
