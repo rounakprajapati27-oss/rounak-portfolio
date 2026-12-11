@@ -106,7 +106,7 @@ const SITE = {
   location: "Delhi-Shahdara",
   links: {
     youtube:  "https://youtube.com/@rounakprajapati4852",
-    drive:  "https://drive.google.com/drive/folders/1B4j9kNmrVn4RvLyE4qbE5q94RTzXkXtg",
+    drive:    "https://drive.google.com/drive/folders/1B4j9kNmrVn4RvLyE4qbE5q94RTzXkXtg?usp=sharing",
     linkedin: "https://www.linkedin.com/in/rounak-prajapati-2b84a83b9/",
   },
   work: [
@@ -141,7 +141,7 @@ $('name').textContent=SITE.name;
 const r=$('role');r.append(SITE.role[0]+' & ');const em=el('em','',SITE.role[1]);r.append(em);
 $('intro').textContent=SITE.intro;
 const L=SITE.links, hl=$('heroLinks'), cl=$('contactLinks');
-[['youtube','YouTube',true],['linkedin','LinkedIn',false],['behance','Behance',false]].forEach(([k,label,solid])=>{
+[['youtube','YouTube',true],['linkedin','LinkedIn',false],['drive','Drive Portfolio',false],['behance','Behance',false]].forEach(([k,label,solid])=>{
   if(!L[k])return;
   hl.append(ext(L[k],solid?'Watch on '+label:label,'btn'+(solid?' solid':'')));
   cl.append(ext(L[k],label,'btn'));
